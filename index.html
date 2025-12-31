@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Morya Medical | Advanced & Compassionate Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;  
+            background-color: #f7f9fb;
+            /* Added for smooth scrolling when clicking on anchor links like #services */
+            scroll-behavior: smooth; 
+        }
+        /* Rotates the mobile chevron icon  for the user dropdown */
+        .rotate-180 {  
+            transform: rotate(180deg);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 
+                        'morya-blue': '#1e40af', /* Deep Blue */
+                        'morya-light': '#3b82f6', /* Lighter Blue */
+                        'morya-accent': '#059669', /* Green Accent */
+                        'morya-bg': '#f7f9fb',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+                <div class="flex justify-start lg:w-0 lg:flex-1">
+                    <a href="#" class="flex items-center space-x-2">
+                        <svg class="h-8 w-8 text-morya-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                        <span class="text-2xl font-extrabold text-morya-blue">Morya <span class="text-morya-light">Medical</span></span>
+                    </a>
+                </div>
+
+                <nav class="hidden md:flex space-x-10 items-center">
+                    <a href="#services" class="text-base font-medium text-gray-500 hover:text-morya-blue transition duration-150">Services</a>
+                    <a href="#about" class="text-base font-medium text-gray-500 hover:text-morya-blue transition duration-150">About Us</a>
+                    <a href="doctor.html" class="text-base font-medium text-gray-500 hover:text-morya-blue transition duration-150">Our Doctors</a>
+                    <a href="contact.html" class="text-base font-medium text-gray-500 hover:text-morya-blue transition duration-150">Contact</a>
+                    
+                    <div class="relative">
+                        <button id="desktop-user-menu-button" type="button" class="text-base font-medium text-gray-500 hover:text-morya-blue transition duration-150 group inline-flex items-center focus:outline-none" aria-expanded="false">
+                            <span>User</span>
+                            <svg class="ml-2 h-5 w-5 text-gray-400 group-hover:text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+
+                        <div id="desktop-user-menu" class="absolute z-10 -ml-4 mt-3 transform px-2 w-screen max-w-xs sm:px-0 lg:ml-0 lg:left-1/2 lg:-translate-x-1/2 hidden">
+                            <div class="rounded-lg shadow-xl ring-1 ring-black ring-opacity-5 overflow-hidden">
+                                <div class="relative grid gap-6 bg-white px-5 py-6 sm:gap-8 sm:p-8">
+                                    <h3 class="text-sm font-semibold text-morya-blue">Login / Portal</h3>
+                                    <ul class="space-y-2">
+                                        <li><a href="p1.html" class="block text-base font-medium text-gray-700 hover:text-morya-light hover:bg-gray-50 rounded-md p-2 transition">Patient Portal</a></li>
+                                        <li><a href="doctor_login.html" class="block text-base font-medium text-gray-700 hover:text-morya-light hover:bg-gray-50 rounded-md p-2 transition">Doctor Login</a></li>
+                                        <li><a href="#" class="block text-base font-medium text-gray-700 hover:text-morya-light hover:bg-gray-50 rounded-md p-2 transition">Medical Staff Login</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="hidden md:flex items-center justify-end md:flex-1 lg:w-0">
+                    <a href="book.html" class="ml-8 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-lg shadow-md text-base font-medium text-white bg-morya-accent hover:bg-morya-light transition duration-300 transform hover:scale-105">
+                        Book Appointment
+                    </a>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" class="bg-white rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-morya-blue" aria-expanded="false">
+                        <span class="sr-only">Open menu</span>
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-2xl z-50">
+            <div class="py-6 px-4 space-y-2">
+                <a href="#services" class="block w-full text-base font-medium text-gray-700 hover:text-morya-blue hover:bg-gray-50 rounded-lg p-2 transition">Services</a>
+                <a href="#about" class="block w-full text-base font-medium text-gray-700 hover:text-morya-blue hover:bg-gray-50 rounded-lg p-2 transition">About Us</a>
+                <a href="#doctors" class="block w-full text-base font-medium text-gray-700 hover:text-morya-blue hover:bg-gray-50 rounded-lg p-2 transition">Our Doctors</a>
+                <a href="#contact" class="block w-full text-base font-medium text-gray-700 hover:text-morya-blue hover:bg-gray-50 rounded-lg p-2 transition">Contact</a>
+                
+                <div class="border-t border-gray-100 mt-2 pt-2">
+                    <button id="mobile-user-menu-button" class="w-full flex justify-between items-center text-base font-bold text-morya-blue p-2 hover:bg-gray-50 rounded-lg transition" aria-expanded="false">
+                        <span>User Login</span>
+                        <svg id="mobile-user-chevron" class="h-5 w-5 transition duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    </button>
+                    <ul id="mobile-user-menu-list" class="hidden pl-4 mt-2 space-y-1">
+                        <li><a href="p1.html" class="block text-sm font-medium text-gray-600 hover:text-morya-light hover:bg-gray-50 rounded-lg p-2 transition">Patient Portal</a></li>
+                        <li><a href="d1.html" class="block text-sm font-medium text-gray-600 hover:text-morya-light hover:bg-gray-50 rounded-lg p-2 transition">Doctor Login</a></li>
+                        <li><a href="m1.html" class="block text-sm font-medium text-gray-600 hover:text-morya-light hover:bg-gray-50 rounded-lg p-2 transition">Medical Staff Login</a></li>
+                    </ul>
+                </div>
+                
+                <a href="#" class="w-full mt-4 inline-flex items-center justify-center px-4 py-3 border border-transparent rounded-lg text-base font-medium text-white bg-morya-light hover:bg-morya-blue transition shadow-md">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative bg-white pt-16 pb-24 sm:pt-24 lg:pt-32 lg:pb-40 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
+                
+                <div class="col-span-6 xl:col-span-7">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-morya-blue leading-tight">
+                        Your Health, Our <span class="text-morya-accent">Priority</span>.
+                    </h1>
+                    <p class="mt-6 text-xl text-gray-500 max-w-lg">
+                        Morya Medical is dedicated to providing advanced, patient-centric healthcare with a focus on comprehensive well-being and cutting-edge diagnostics.
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-lg shadow-lg text-white bg-morya-light hover:bg-morya-blue transition duration-300 transform hover:scale-105">
+                            Book Your Visit Today
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 border border-gray-300 text-base font-medium rounded-lg text-morya-blue bg-white hover:bg-gray-50 transition duration-300 transform hover:scale-105">
+                            Explore Our Specialties
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-12 lg:mt-0 col-span-6 xl:col-span-5">
+                    <div class="relative shadow-2xl rounded-xl overflow-hidden transform hover:scale-[1.02] transition duration-500 ease-in-out">
+                        <img class="w-full h-auto object-cover" src="https://placehold.co/800x600/1e40af/ffffff?text=Advanced+Medical+Facilities" onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e40af/ffffff?text=Advanced+Medical+Facilities';" alt="A modern, clean medical facility interior." loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-morya-blue/10 to-morya-blue/0"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 sm:py-24 bg-morya-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    Specialized Care When You Need It Most
+                </h2>
+                <p class="mt-4 text-xl text-gray-500">
+                    We offer a wide range of medical services supported by experienced professionals.
+                </p>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-morya-light">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-morya-light text-white mb-4">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+                    </div>
+                    <h3 class="mt-2 text-xl font-semibold text-gray-900">General Practice</h3>
+                    <p class="mt-2 text-base text-gray-500">Comprehensive primary care, routine check-ups, and preventative health guidance for the whole family.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-morya-accent">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-morya-accent text-white mb-4">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 8.25c0 1.09-.533 2.064-1.332 2.571-.628.384-1.36.75-2.222.75h-8.885c-1.396 0-2.678-1.077-2.678-2.5V6a2 2 0 012-2h10a2 2 0 012 2v2.25z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21.75l-6.75-6.75-3.75 3.75" /></svg>
+                    </div>
+                    <h3 class="mt-2 text-xl font-semibold text-gray-900">Cardiology</h3>
+                    <p class="mt-2 text-base text-gray-500">Expert diagnosis and treatment for heart and vascular conditions using the latest medical technology.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-morya-light">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-morya-light text-white mb-4">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 5m0 0l-2-5m2 5v2m-4 0a7 7 0 1114 0m-7 0a7 7 0 01-14 0z" /></svg>
+                    </div>
+                    <h3 class="mt-2 text-xl font-semibold text-gray-900">Orthopedics</h3>
+                    <p class="mt-2 text-base text-gray-500">Specialized care for bones, joints, and muscles, including sports injury rehabilitation and surgery.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-morya-accent">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-morya-accent text-white mb-4">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l-2-2m2 15l2 2m2-2l-2-2m0 0l-2-2m2 2l2-2m-2 2V4" /></svg>
+                    </div>
+                    <h3 class="mt-2 text-xl font-semibold text-gray-900">Diagnostics & Lab</h3>
+                    <p class="mt-2 text-base text-gray-500">Fast, accurate lab work and advanced imaging (MRI, CT, X-Ray) for reliable health assessments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 sm:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <p class="text-lg font-semibold text-morya-light uppercase tracking-wider">
+                    Our Commitment
+                </p>
+                <h2 class="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    The Morya Difference: Care Built on Trust
+                </h2>
+            </div>
+
+            <div class="mt-20">
+                <div class="space-y-10 md:space-y-0 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-10">
+
+                    <div class="relative flex flex-col items-center text-center">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-morya-blue text-white shadow-xl">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-5"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14V3a1 1 0 00-1-1H4a1 1 0 00-1 1v18a1 1 0 001 1h12a1 1 0 001-1z"></path></svg>
+                        </div>
+                        <p class="mt-5 text-xl font-medium text-gray-900">Expert Medical Staff</p>
+                        <p class="mt-2 text-base text-gray-500">Our team consists of board-certified doctors, specialists, and compassionate nurses dedicated to excellence.</p>
+                    </div>
+
+                    <div class="relative flex flex-col items-center text-center">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-morya-blue text-white shadow-xl">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-3-4v8m-4 2h8a2 2 0 002-2V7a2 2 0 00-2-2H9a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <p class="mt-5 text-xl font-medium text-gray-900">Modern Technology</p>
+                        <p class="mt-2 text-base text-gray-500">We invest in state-of-the-art equipment for precise diagnosis and effective, minimally invasive treatments.</p>
+                    </div>
+
+                    <div class="relative flex flex-col items-center text-center">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-morya-blue text-white shadow-xl">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <p class="mt-5 text-xl font-medium text-gray-900">Holistic Patient Focus</p>
+                        <p class="mt-2 text-base text-gray-500">We treat the whole person, not just the illness, providing personalized care plans and educational support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-morya-blue py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+                    Ready to Experience Better Health? 🩺
+                </h2>
+                <p class="mt-4 text-xl text-morya-bg">
+                    Schedule an appointment with one of our specialists today. New patients are always welcome.
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <a href="findthedoctor.html" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-bold rounded-lg shadow-xl text-morya-blue bg-morya-accent hover:bg-white transition duration-300 transform hover:scale-105">
+                        Find a Doctor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-gray-800 text-white">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold text-morya-accent mb-4">Morya Medical</h3>
+                    <p class="text-sm text-gray-400">Advanced & Compassionate Care</p>
+                    <p class="mt-4 text-sm text-gray-400">123 Health Ave, Wellness City, USA 90210</p>
+                    <p class="text-sm text-gray-400">Phone: (555) 123-4567</p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-4">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-sm text-gray-400 hover:text-morya-light transition">Our Services</a></li>
+                        <li><a href="#about" class="text-sm text-gray-400 hover:text-morya-light transition">About Us</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-morya-light transition">Patient Portal</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-morya-light transition">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-4">Top Specialties</h3>
+                    <ul class="space-y-3">
+                        <li><span class="text-sm text-gray-400">Cardiology</span></li>
+                        <li><span class="text-sm text-gray-400">Orthopedics</span></li>
+                        <li><span class="text-sm text-gray-400">Pediatrics</span></li>
+                        <li><span class="text-sm text-gray-400">Oncology</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-4">Operating Hours</h3>
+                    <p class="text-sm text-gray-400">Mon - Fri: <span class="font-semibold">8:00 AM - 6:00 PM</span></p>
+                    <p class="text-sm text-gray-400">Saturday: <span class="font-semibold">9:00 AM - 1:00 PM</span></p>
+                    <p class="text-sm text-gray-400">Sunday: <span class="font-semibold text-red-400">Closed</span></p>
+                </div>
+            </div>
+
+            <div class="mt-12 border-t border-gray-700 pt-8">
+                <p class="text-center text-sm text-gray-500">
+                    &copy; 2025 Morya Medical. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const mobileButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const desktopUserButton = document.getElementById('desktop-user-menu-button');
+        const desktopUserMenu = document.getElementById('desktop-user-menu');
+        const mobileUserButton = document.getElementById('mobile-user-menu-button');
+        const mobileUserList = document.getElementById('mobile-user-menu-list');
+        const mobileUserChevron = document.getElementById('mobile-user-chevron');
+
+        // --- Main Mobile Menu Toggle ---
+        mobileButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileButton.setAttribute('aria-expanded', mobileMenu.classList.contains('hidden') ? 'false' : 'true');
+            
+            // Optionally close user menu if main menu is closed
+            if (mobileMenu.classList.contains('hidden') && !mobileUserList.classList.contains('hidden')) {
+                mobileUserList.classList.add('hidden');
+                mobileUserButton.setAttribute('aria-expanded', 'false');
+                mobileUserChevron.classList.remove('rotate-180');
+            }
+        });
+
+        // Close main mobile menu when an anchor link is clicked for better UX
+        mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => {
+                // Delay hiding slightly to allow smooth scroll to start
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                    mobileButton.setAttribute('aria-expanded', 'false');
+                }, 100); 
+            });
+        });
+
+        // --- Desktop User Dropdown Toggle ---
+        desktopUserButton.addEventListener('click', (event) => {
+            event.stopPropagation(); // Prevents document click listener from immediately closing it
+            desktopUserMenu.classList.toggle('hidden');
+            desktopUserButton.setAttribute('aria-expanded', desktopUserMenu.classList.contains('hidden') ? 'false' : 'true');
+        });
+
+        // Close desktop dropdown when clicking outside
+        document.addEventListener('click', (event) => {
+            if (desktopUserMenu && desktopUserButton) {
+                if (!desktopUserMenu.contains(event.target) && !desktopUserButton.contains(event.target) && !desktopUserMenu.classList.contains('hidden')) {
+                    desktopUserMenu.classList.add('hidden');
+                    desktopUserButton.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+
+        // --- Mobile User Dropdown Toggle (Accordion style) ---
+        mobileUserButton.addEventListener('click', () => {
+            mobileUserList.classList.toggle('hidden');
+            const isExpanded = mobwileUserList.classList.contains('hidden') ? 'false' : 'true';
+            mobileUserButton.setAttribute('aria-expanded', isExpanded);
+            mobileUserChevron.classList.toggle('rotate-180', !mobileUserList.classList.contains('hidden'));
+        });
+    });
+</script>
+
+</body>
+</html>

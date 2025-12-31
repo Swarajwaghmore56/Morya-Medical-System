@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Doctor Finder</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Inter font universally and set body background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* Custom scrollbar for better aesthetics */
+        .doctor-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        } 
+        .doctor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="min-h-screen flex flex-col items-center p-4 sm:p-8">
+        <!-- Header -->
+        <header class="w-full max-w-4xl text-center py-6">
+            <h1 class="text-4xl font-extrabold text-gray-800 mb-2">Find Your Doctor</h1>
+            <p class="text-lg text-gray-500">Search by specialty, name, or location to find the right care.</p>
+        </header>
+
+        <!-- Search Bar Area -->
+        <div class="w-full max-w-3xl mb-10 bg-white shadow-xl rounded-2xl p-6 border border-gray-100">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <input
+                    id="search-input"
+                    type="text"
+                    placeholder="e.g., Cardiologist, Dr. Smith, New York"
+                    class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 shadow-sm"
+                />
+                <button
+                    id="search-button"
+                    class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50 transition duration-150 transform hover:scale-105"
+                >
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <!-- Doctor Results Area -->
+        <main class="w-full max-w-6xl">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-6 border-b pb-2">Available Specialists</h2>
+
+            <!-- Results Grid -->
+            <div id="doctor-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Doctor cards will be injected here by JavaScript -->
+            </div>
+
+            <!-- Empty State Message -->
+            <div id="empty-message" class="hidden text-center py-12">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <p class="mt-4 text-xl text-gray-600">No doctors found matching your criteria.</p>
+                <p class="text-gray-500">Try a different search term or specialty.</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Mock data for demonstration purposes
+        const allDoctors = [
+            { name: "Dr. Anya Sharma", specialty: "Cardiologist", location: "New York, NY", rating: 4.8, experience: 15, image: "https://placehold.co/150x150/4f46e5/ffffff?text=AS" },
+            { name: "Dr. Ben Carter", specialty: "Pediatrician", location: "Los Angeles, CA", rating: 4.9, experience: 10, image: "https://placehold.co/150x150/10b981/ffffff?text=BC" },
+            { name: "Dr. Chris Lee", specialty: "Dermatologist", location: "New York, NY", rating: 4.5, experience: 8, image: "https://placehold.co/150x150/ef4444/ffffff?text=CL" },
+            { name: "Dr. Diana Rossi", specialty: "Neurologist", location: "Chicago, IL", rating: 4.7, experience: 20, image: "https://placehold.co/150x150/f97316/ffffff?text=DR" },
+            { name: "Dr. Ethan Hunt", specialty: "Orthopedist", location: "Miami, FL", rating: 4.6, experience: 12, image: "https://placehold.co/150x150/06b6d4/ffffff?text=EH" },
+            { name: "Dr. Fiona Glass", specialty: "Cardiologist", location: "Boston, MA", rating: 5.0, experience: 5, image: "https://placehold.co/150x150/8b5cf6/ffffff?text=FG" },
+            { name: "Dr. Gary Mendez", specialty: "Oncologist", location: "San Francisco, CA", rating: 4.2, experience: 25, image: "https://placehold.co/150x150/34d399/ffffff?text=GM" },
+        ];
+
+        const resultsContainer = document.getElementById('doctor-results');
+        const searchInput = document.getElementById('search-input');
+        const searchButton = document.getElementById('search-button');
+        const emptyMessage = document.getElementById('empty-message');
+
+        /**
+         * Generates the HTML string for a single doctor card.
+         * @param {Object} doctor - The doctor data object.
+         * @returns {string} The HTML string for the card.
+         */
+        function createDoctorCard(doctor) {
+            return `
+                <div class="doctor-card bg-white p-6 rounded-xl shadow-lg border border-gray-200 flex flex-col items-center text-center">
+                    <img
+                        src="${doctor.image}"
+                        alt="Profile picture of ${doctor.name}"
+                        class="w-24 h-24 object-cover rounded-full mb-4 ring-4 ring-blue-100"
+                        onerror="this.onerror=null; this.src='https://placehold.co/150x150/94a3b8/ffffff?text=Dr';"
+                    />
+                    <h3 class="text-xl font-bold text-gray-900">${doctor.name}</h3>
+                    <p class="text-blue-600 font-semibold mb-2">${doctor.specialty}</p>
+
+                    <div class="flex items-center text-sm text-gray-500 mb-4">
+                        <svg class="w-4 h-4 text-yellow-500 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        <span class="font-bold text-gray-700 mr-2">${doctor.rating}</span>
+                        <span class="text-gray-400">|</span>
+                        <span class="ml-2">${doctor.experience} yrs exp.</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-4">${doctor.location}</p>
+
+                    <button class="w-full py-2 px-4 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition duration-150 shadow-md">
+                        Book Appointment
+                    </button>
+                </div>
+            `;
+        }
+
+        /**
+         * Renders the list of doctors to the page.
+         * @param {Array} doctors - The list of doctor objects to display.
+         */
+        function renderDoctors(doctors) {
+            resultsContainer.innerHTML = doctors.map(createDoctorCard).join('');
+
+            // Show or hide the empty message based on the results count
+            if (doctors.length === 0) {
+                emptyMessage.classList.remove('hidden');
+            } else {
+                emptyMessage.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Handles the search logic by filtering mock data.
+         */
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+
+            if (!query) {
+                renderDoctors(allDoctors);
+                return;
+            }
+
+            const filteredDoctors = allDoctors.filter(doctor => {
+                const name = doctor.name.toLowerCase();
+                const specialty = doctor.specialty.toLowerCase();
+                const location = doctor.location.toLowerCase();
+
+                // Check if the query matches name, specialty, or location
+                return name.includes(query) || specialty.includes(query) || location.includes(query);
+            });
+
+            renderDoctors(filteredDoctors);
+        }
+
+        // Initial render when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDoctors(allDoctors);
+        });
+
+        // Attach event listeners
+        searchButton.addEventListener('click', handleSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleSearch();
+            }
+        });
+    </script>
+
+</body>
+</html>

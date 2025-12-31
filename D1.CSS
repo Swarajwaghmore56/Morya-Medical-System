@@ -1,0 +1,12 @@
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            /* Added for smooth scrolling when clicking on anchor links like #services */
+            scroll-behavior: smooth; 
+        }
+        /* Rotates the mobile chevron icon  for the user dropdown */
+        .rotate-180 {  
+            transform: rotate(180deg);
+        }
